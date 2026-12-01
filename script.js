@@ -385,28 +385,34 @@ const coin = document.querySelector(".coin-inner");
 // Profile Photo Loader
 // ===============================
 
-const profilePhotoShell = document.querySelector(".profile-photo-shell");
-const profilePhoto = document.querySelector(".profile-photo");
-
-function markProfilePhotoLoaded() {
-    if (!profilePhotoShell) {
+function watchImageShell(shell) {
+    if (!shell) {
         return;
     }
 
-    profilePhotoShell.classList.add("is-loaded");
-    profilePhotoShell.setAttribute("aria-busy", "false");
-}
+    const image = shell.querySelector("img");
 
-if (profilePhoto && profilePhotoShell) {
-    if (profilePhoto.complete && profilePhoto.naturalWidth > 0) {
-        markProfilePhotoLoaded();
+    if (!image) {
+        return;
+    }
+
+    const markLoaded = () => {
+        shell.classList.add("is-loaded");
+        shell.setAttribute("aria-busy", "false");
+    };
+
+    if (image.complete && image.naturalWidth > 0) {
+        markLoaded();
     } else {
-        profilePhoto.addEventListener("load", markProfilePhotoLoaded, { once: true });
-        profilePhoto.addEventListener("error", () => {
-            profilePhotoShell.setAttribute("aria-busy", "false");
+        image.addEventListener("load", markLoaded, { once: true });
+        image.addEventListener("error", () => {
+            shell.setAttribute("aria-busy", "false");
         }, { once: true });
     }
 }
+
+watchImageShell(document.querySelector(".profile-photo-shell"));
+document.querySelectorAll(".media-shell").forEach(watchImageShell);
 
 window.addEventListener("load", () => {
 
