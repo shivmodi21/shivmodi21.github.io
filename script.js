@@ -4,6 +4,27 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ===============================
+// Projects hosting tip (hover / focus)
+// ===============================
+const projectsInfoBtn = document.querySelector("#projects .projects-info-btn");
+
+if (projectsInfoBtn) {
+    const showProjectsTip = () => projectsInfoBtn.classList.add("is-tip-visible");
+    const hideProjectsTip = () => projectsInfoBtn.classList.remove("is-tip-visible");
+
+    projectsInfoBtn.addEventListener("mouseenter", showProjectsTip);
+    projectsInfoBtn.addEventListener("mouseleave", hideProjectsTip);
+    projectsInfoBtn.addEventListener("focus", showProjectsTip);
+    projectsInfoBtn.addEventListener("blur", hideProjectsTip);
+    projectsInfoBtn.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            projectsInfoBtn.classList.toggle("is-tip-visible");
+        }
+    });
+}
+
+// ===============================
 // DOM Elements
 // ===============================
 const header = document.querySelector("header");

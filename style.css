@@ -856,6 +856,64 @@ nav a.active::after{
    PROJECTS
 =========================== */
 
+#projects > h2 .projects-info-btn{
+    position:relative;
+    display:inline-block;
+    vertical-align:middle;
+    margin-left:.35em;
+    padding:0;
+    border:none;
+
+    background:transparent;
+    color:var(--text-muted);
+    font-size:.5em;
+    line-height:1;
+
+    cursor:help;
+    transition:color var(--transition);
+}
+
+#projects > h2 .projects-info-btn:hover,
+#projects > h2 .projects-info-btn:focus-visible{
+    color:var(--primary);
+}
+
+#projects > h2 .projects-info-btn::after{
+    content:attr(data-tip);
+    position:absolute;
+    top:calc(100% + 10px);
+    left:50%;
+    transform:translateX(-50%);
+    z-index:50;
+
+    display:none;
+    width:max-content;
+    max-width:min(280px, 85vw);
+    padding:10px 12px;
+
+    color:var(--text-secondary);
+    font-family:"Inter",sans-serif;
+    font-size:.8rem;
+    font-weight:400;
+    font-style:italic;
+    line-height:1.55;
+    text-align:left;
+    white-space:normal;
+
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    box-shadow:0 12px 32px rgba(0,0,0,.45);
+
+    pointer-events:none;
+}
+
+#projects > h2 .projects-info-btn:hover::after,
+#projects > h2 .projects-info-btn:focus-visible::after,
+#projects > h2 .projects-info-btn.is-tip-visible::after{
+    display:block;
+}
+
 .projects-container{
     width:100%;
 }
